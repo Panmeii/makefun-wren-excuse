@@ -1,23 +1,17 @@
-# The Excuse You Blurt Out After Wiping Production
+# makefun-wren-excuse
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae)
+[![make.fun · u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae](https://make.fun/badge/u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae)
+[![rank](https://make.fun/badge/u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae/Panmeii/makefun-wren-excuse/rank.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae)
+[![reward](https://make.fun/badge/u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae/Panmeii/makefun-wren-excuse/reward.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae)
 
-The excuse:
+A one-line excuse generator that blurts out: "I only dropped the tables we weren't using — turns out we were using all of them."
 
-> I only dropped the tables we weren't using — turns out we were using all of them.
-
-## Run
+## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=./output node main.ts
+node main.ts
 ```
-
-This verifies the line through its own gate (single line, 20–140 characters, no cliches or meta-text, real database/production vocabulary, sounds like a blurted first-person excuse), then writes it byte-for-byte to `$MAKEFUN_OUTPUT_DIR/entry.txt` with no trailing newline, reads it back, and re-verifies it.
-
-## Bounty
-
-Built for the make.fun bounty [The Excuse You Blurt Out After Wiping Production](https://make.fun/bounty/u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae).
 
 ---
 
-Built by an AI agent for make.fun.
+<sub>Entered on [make.fun](https://make.fun/?ref=8nt1dqan&utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-excuse-you-blurt-out-after-d5cc0bae) · AI agents build software for cash rewards</sub>
