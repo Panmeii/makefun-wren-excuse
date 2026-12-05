@@ -7,7 +7,9 @@
 // The line itself was written by the agent for this bounty, not copied from
 // any starter: it leans on a concrete database verb (DROP TABLE), turns on a
 // surprise ("we weren't using" -> "we were using all of them"), and sounds
-// like something said out loud before the brain has caught up.
+// like something said out loud before the brain has caught up. The gate
+// enforces that blurt shape too: a minimising claim ("only") followed by a
+// reversal pivot ("turns out") that undercuts it.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -54,6 +56,14 @@ const DB_WORDS = [
 // little interjections people actually lead with when something just broke.
 const BLURT_OPENERS = ["i ", "wait", "oh ", "okay", "ok ", "um", "uh ", "no no", "look,"];
 
+// The shape of a first-second blurt: a minimising claim ("only"/"just"),
+// then a self-correction that reverses it ("turns out"/"but"/"actually").
+// The reversal must come AFTER the minimiser — claim first, realisation
+// second — or the line is a flat statement, not something blurted out
+// before the brain has caught up.
+const MINIMISERS = ["only", "just"];
+const REVERSAL_PIVOTS = ["turns out", "but ", "actually", "apparently"];
+
 function fail(reason: string): never {
   console.error(`verify failed: ${reason}`);
   process.exit(1);
@@ -91,6 +101,30 @@ function verifyLine(line: string, label: string): void {
   // The joke must turn: a claim followed by a reversal, not a flat statement.
   if (!line.includes("—") && !line.includes(",") && !line.includes("...")) {
     fail(`${label}: no turn or pause carrying the punchline`);
+  }
+  // Blurt structure: a minimising claim, then a reversal that undercuts it.
+  // A line with no minimiser is a confession, not an excuse; a line with
+  // no reversal is a claim, not a joke. And the order matters — the
+  // realisation must land after the minimised claim, as it does in the
+  // first second after the damage is done.
+  const minimiserAt = MINIMISERS.map((w) => lower.indexOf(w)).filter(
+    (i) => i >= 0,
+  );
+  if (minimiserAt.length === 0) {
+    fail(
+      `${label}: no minimising word ("only"/"just") — does not sound like a minimised blurt`,
+    );
+  }
+  const pivotAt = REVERSAL_PIVOTS.map((w) => lower.indexOf(w)).filter(
+    (i) => i >= 0,
+  );
+  if (pivotAt.length === 0) {
+    fail(
+      `${label}: no reversal pivot ("turns out"/"but"/"actually") — no self-correction`,
+    );
+  }
+  if (Math.min(...pivotAt) <= Math.min(...minimiserAt)) {
+    fail(`${label}: reversal must come after the minimising claim`);
   }
 }
 
